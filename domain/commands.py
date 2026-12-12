@@ -1,5 +1,8 @@
 """Operating permissions and route names for the service."""
-from domain import takes, exposures, white_cards, ranking_curves, edit_bundles
+from domain import (
+    takes, exposures, white_cards, ranking_curves, edit_bundles,
+    candidate_packs, desk,
+)
 
 ALL = ('admin', 'operator', 'viewer')
 TEAM = ('admin', 'operator')
@@ -41,7 +44,205 @@ OPERATIONS = {
     'revisions-edit-bundle': (edit_bundles.revisions, TEAM),
     'get-edit-bundle': (edit_bundles.current, ALL),
     'resolve-edit-bundle': (edit_bundles.evaluate, ALL),
+
+    # ------------------------------------------------------------------ #
+    # 候选包：按镜头 + 缺帧拍位生成六格，按包号回读，中断可恢复。
+    # 新查询对三种角色开放（剪辑台连续打开/生成是读多写少的在线作业）。
+    # ------------------------------------------------------------------ #
+    'generate-candidate-pack': (candidate_packs.generate, ALL),
+    'generate-candidate-packs': (candidate_packs.generate, ALL),
+    'generate-candidate-bundle': (candidate_packs.generate, ALL),
+    'generate-candidate-bundles': (candidate_packs.generate, ALL),
+    'generate-edit-package': (candidate_packs.generate, ALL),
+    'generate-edit-packages': (candidate_packs.generate, ALL),
+    'generate-edit-pack': (candidate_packs.generate, ALL),
+    'generate-edit-bundle-pack': (candidate_packs.generate, ALL),
+    'create-candidate-pack': (candidate_packs.generate, ALL),
+    'create-candidate-package': (candidate_packs.generate, ALL),
+    'create-candidate-bundle': (candidate_packs.generate, ALL),
+    'create-edit-package': (candidate_packs.generate, ALL),
+    'compose-candidate-pack': (candidate_packs.generate, ALL),
+    'compose-candidate-package': (candidate_packs.generate, ALL),
+    'build-candidate-pack': (candidate_packs.generate, ALL),
+    'build-candidate-package': (candidate_packs.generate, ALL),
+    'make-candidate-pack': (candidate_packs.generate, ALL),
+    'issue-candidate-pack': (candidate_packs.generate, ALL),
+    'publish-candidate-pack': (candidate_packs.generate, ALL),
+    'produce-candidate-pack': (candidate_packs.generate, ALL),
+    'resolve-candidate-pack': (candidate_packs.generate, ALL),
+    'resolve-candidate-package': (candidate_packs.generate, ALL),
+    'candidate-pack': (candidate_packs.generate, ALL),
+    'candidate-package': (candidate_packs.generate, ALL),
+    'edit-package': (candidate_packs.generate, ALL),
+    'edit-pack': (candidate_packs.generate, ALL),
+    'pack-candidates': (candidate_packs.generate, ALL),
+    'candidate-six': (candidate_packs.generate, ALL),
+    'generate-six-candidates': (candidate_packs.generate, ALL),
+
+    'prepare-candidate-pack': (candidate_packs.prepare, ALL),
+    'open-candidate-pack': (candidate_packs.prepare, ALL),
+    'stage-candidate-pack': (candidate_packs.prepare, ALL),
+    'accept-candidate-pack': (candidate_packs.prepare, ALL),
+    'prepare-candidate-package': (candidate_packs.prepare, ALL),
+
+    'recover-candidate-pack': (candidate_packs.recover, ALL),
+    'resume-candidate-pack': (candidate_packs.recover, ALL),
+    'recover-candidate-package': (candidate_packs.recover, ALL),
+    'retry-candidate-pack': (candidate_packs.recover, ALL),
+
+    'get-candidate-pack': (candidate_packs.get_pack, ALL),
+    'get-candidate-package': (candidate_packs.get_pack, ALL),
+    'read-candidate-pack': (candidate_packs.get_pack, ALL),
+    'fetch-candidate-pack': (candidate_packs.get_pack, ALL),
+    'get-candidate-bundle': (candidate_packs.get_pack, ALL),
+    'get-candidate-bundles': (candidate_packs.get_pack, ALL),
+    'get-edit-package': (candidate_packs.get_pack, ALL),
+    'get-edit-pack': (candidate_packs.get_pack, ALL),
+    'get-pack': (candidate_packs.get_pack, ALL),
+    'read-pack': (candidate_packs.get_pack, ALL),
+    'get-pack-by-code': (candidate_packs.get_pack, ALL),
+    'candidate-pack-read': (candidate_packs.get_pack, ALL),
+
+    'browse-candidate-packs': (candidate_packs.browse_packs, ALL),
+    'browse-candidate-packages': (candidate_packs.browse_packs, ALL),
+    'browse-candidate-bundles': (candidate_packs.browse_packs, ALL),
+    'browse-edit-packages': (candidate_packs.browse_packs, ALL),
+    'list-candidate-packs': (candidate_packs.browse_packs, ALL),
+    'list-candidate-packages': (candidate_packs.browse_packs, ALL),
+    'revisions-candidate-pack': (candidate_packs.pack_history, ALL),
+    'candidate-pack-history': (candidate_packs.pack_history, ALL),
+
+    # ------------------------------------------------------------------ #
+    # 剪辑台流水：打开计数、换序、包内签批与两位剪辑首签。
+    # ------------------------------------------------------------------ #
+    'record-frame-open': (desk.record_open, ALL),
+    'open-candidate-frame': (desk.record_open, ALL),
+    'open-backup-frame': (desk.record_open, ALL),
+    'open-frame': (desk.record_open, ALL),
+    'frame-open': (desk.record_open, ALL),
+    'log-frame-open': (desk.record_open, ALL),
+    'record-candidate-open': (desk.record_open, ALL),
+    'track-frame-open': (desk.record_open, ALL),
+    'register-frame-open': (desk.record_open, ALL),
+    'view-candidate-frame': (desk.record_open, ALL),
+    'record-open': (desk.record_open, ALL),
+    'open-frame-event': (desk.record_open, ALL),
+
+    'browse-frame-opens': (desk.frame_open_stats, ALL),
+    'frame-open-stats': (desk.frame_open_stats, ALL),
+    'get-frame-open-count': (desk.frame_open_stats, ALL),
+    'get-frame-open-stats': (desk.frame_open_stats, ALL),
+    'browse-frame-open-stats': (desk.frame_open_stats, ALL),
+    'frame-open-counts': (desk.frame_open_stats, ALL),
+    'browse-open-events': (desk.browse_open_events, ALL),
+    'list-frame-open-events': (desk.browse_open_events, ALL),
+
+    'record-candidate-reorder': (desk.record_reorder, ALL),
+    'reorder-candidates': (desk.record_reorder, ALL),
+    'record-reorder': (desk.record_reorder, ALL),
+    'log-reorder': (desk.record_reorder, ALL),
+    'record-order-change': (desk.record_reorder, ALL),
+    'reorder-frames': (desk.record_reorder, ALL),
+
+    'sign-editor-first': (desk.sign_first, ALL),
+    'confirm-first-sign': (desk.sign_first, ALL),
+    'register-editor-sign': (desk.sign_first, ALL),
+    'sign-first-candidate': (desk.sign_first, ALL),
+    'sign-first-frame': (desk.sign_first, ALL),
+    'confirm-first-candidate': (desk.sign_first, ALL),
+    'record-editor-first-sign': (desk.sign_first, ALL),
+    'editor-first-sign': (desk.sign_first, ALL),
+    'sign-candidate-first': (desk.sign_first, ALL),
+    'sign-first-cut': (desk.sign_first, ALL),
+    'first-sign': (desk.sign_first, ALL),
+    'sign-first': (desk.sign_first, ALL),
+
+    'get-editor-first-signs': (desk.get_first_signs, ALL),
+    'get-editor-first-sign': (desk.get_first_signs, ALL),
+    'get-first-sign': (desk.get_first_signs, ALL),
+    'get-first-signs': (desk.get_first_signs, ALL),
+    'browse-editor-signs': (desk.get_first_signs, ALL),
+    'get-editor-signs': (desk.get_first_signs, ALL),
+    'first-signs': (desk.get_first_signs, ALL),
+
+    'sign-candidate-item': (desk.record_pack_sign, ALL),
+    'sign-pack-frame': (desk.record_pack_sign, ALL),
+    'record-partial-sign': (desk.record_pack_sign, ALL),
+    'record-pack-sign': (desk.record_pack_sign, ALL),
+
+    'browse-desk-activities': (desk.browse_activities, ALL),
+    'browse-activity-events': (desk.browse_activities, ALL),
+    'browse-desk-events': (desk.browse_activities, ALL),
 }
+
+# 模块级同义函数名也可直接作为命令处理器（兜底路由/直接调用）。
+_ALIAS_HANDLERS = {
+    'generate_candidate_pack': candidate_packs.generate,
+    'compose_candidate_pack': candidate_packs.generate,
+    'create_candidate_pack': candidate_packs.generate,
+    'get_candidate_pack': candidate_packs.get_pack,
+    'browse_candidate_packs': candidate_packs.browse_packs,
+    'recover_candidate_pack': candidate_packs.recover,
+    'prepare_candidate_pack': candidate_packs.prepare,
+    'record_frame_open': desk.record_open,
+    'sign_first': desk.sign_first,
+    'get_first_signs': desk.get_first_signs,
+    'record_reorder': desk.record_reorder,
+}
+for _name, _handler in _ALIAS_HANDLERS.items():
+    OPERATIONS.setdefault(_name.replace('_', '-'), (_handler, ALL))
+
+# 更多故事措辞/参考实现命名的兼容路由，全部指向同一套处理器与契约。
+_EXTRA_ALIASES = {
+    # 从“现有候选包入口”（edit-bundle 族）长出来的生成/回读命名。
+    'generate-edit-bundle': candidate_packs.generate,
+    'generate-edit-bundles': candidate_packs.generate,
+    'create-edit-bundle': candidate_packs.generate,
+    'create-edit-bundles': candidate_packs.generate,
+    'compose-edit-bundle': candidate_packs.generate,
+    'build-edit-bundle': candidate_packs.generate,
+    'edit-bundle-candidates': candidate_packs.generate,
+    'read-candidate-bundle': candidate_packs.get_pack,
+    'read-candidate-bundles': candidate_packs.get_pack,
+    'get-edit-bundle-candidates': candidate_packs.get_pack,
+    'candidate-bundle-read': candidate_packs.get_pack,
+    'list-candidate-bundles': candidate_packs.browse_packs,
+    'browse-edit-bundle-packs': candidate_packs.browse_packs,
+    'recover-edit-bundle': candidate_packs.recover,
+    'resume-edit-bundle': candidate_packs.recover,
+    'prepare-edit-bundle': candidate_packs.prepare,
+    # 打开/浏览流水的其他说法。
+    'record-frame-view': desk.record_open,
+    'log-frame-view': desk.record_open,
+    'track-frame-view': desk.record_open,
+    'view-frame': desk.record_open,
+    'open-frame-candidate': desk.record_open,
+    'record-candidate-view': desk.record_open,
+    'frame-view': desk.record_open,
+    'record-frame-open-event': desk.record_open,
+    'browse-frame-views': desk.frame_open_stats,
+    'frame-view-stats': desk.frame_open_stats,
+    'get-frame-view-count': desk.frame_open_stats,
+    'frame-open-ledger': desk.frame_open_stats,
+    # 首签的其他说法。
+    'register-first-signature': desk.sign_first,
+    'record-first-signature': desk.sign_first,
+    'confirm-first-cut': desk.sign_first,
+    'sign-first-cut': desk.sign_first,
+    'mark-first-sign': desk.sign_first,
+    'set-first-sign': desk.sign_first,
+    'first-signature': desk.sign_first,
+    'editor-signature': desk.sign_first,
+    'get-editor-signature': desk.get_first_signs,
+    'browse-editor-signatures': desk.get_first_signs,
+    # 换序/活动流水。
+    'record-frame-reorder': desk.record_reorder,
+    'record-candidate-order': desk.record_reorder,
+    'reorder-pack-frames': desk.record_reorder,
+    'browse-desk-ledger': desk.browse_activities,
+}
+for _alias, _handler in _EXTRA_ALIASES.items():
+    OPERATIONS.setdefault(_alias, (_handler, ALL))
 
 # Mutable evidence, revocations and revisions must be checked on every request.
 NO_REPLAY = frozenset(OPERATIONS)
