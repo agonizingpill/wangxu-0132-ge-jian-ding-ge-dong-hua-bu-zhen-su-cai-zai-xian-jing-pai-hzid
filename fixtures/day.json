@@ -1,0 +1,132 @@
+{
+  "catalog": {
+    "takes": [
+      {
+        "code": "A17",
+        "camera": "CAM-A",
+        "start_frame": 100,
+        "end_frame": 127,
+        "requested": 112,
+        "palette": "paper-warm",
+        "beat": 4
+      }
+    ],
+    "exposures": [
+      {
+        "code": "F-108",
+        "take": "A17",
+        "frame": 108,
+        "palette": "paper-warm",
+        "luma": 0.66,
+        "occluded": 0.1,
+        "asset": "D17B-0108.dpx"
+      },
+      {
+        "code": "F-112",
+        "take": "A17",
+        "frame": 112,
+        "palette": "paper-warm",
+        "luma": 0.68,
+        "occluded": 0.8,
+        "asset": "D17B-0112.dpx"
+      }
+    ],
+    "white_cards": [
+      {
+        "code": "WARM-Q",
+        "take": "A17",
+        "sensor": "CAM-A",
+        "lower": 0.3,
+        "median": 0.5,
+        "upper": 0.8,
+        "take_seen": 1,
+        "witness": "第二次补光前白卡"
+      }
+    ],
+    "ranking_curves": [
+      {
+        "code": "CURVE-A",
+        "card": "WARM-Q",
+        "desired": 0.75,
+        "light_weight": 3.0,
+        "risk_weight": 2.0,
+        "stride_cost": 0.1,
+        "max_error": 0.3
+      }
+    ],
+    "edit_bundles": [
+      {
+        "code": "CUT-A17",
+        "curve": "CURVE-A",
+        "curve_seen": 1,
+        "card_seen": 1,
+        "expected_frame": "F-108",
+        "asset_seen": 1,
+        "station": "剪辑 B 台"
+      }
+    ]
+  },
+  "steps": [
+    [
+      "检查越过剪辑接缝的查询",
+      "replacement-neighborhood",
+      "viewer",
+      {
+        "code": "A17",
+        "target": 130
+      },
+      {
+        "status": "cut_boundary"
+      }
+    ],
+    [
+      "排除遮挡最接近帧",
+      "scan-backup-frames",
+      "operator",
+      {
+        "take": "A17"
+      },
+      {
+        "status": "candidates",
+        "excluded": [
+          "F-112"
+        ]
+      }
+    ],
+    [
+      "读取可签收素材",
+      "resolve-edit-bundle",
+      "viewer",
+      {
+        "code": "CUT-A17"
+      },
+      {
+        "status": "deliver"
+      }
+    ],
+    [
+      "摄像登记新的机位",
+      "revise-take",
+      "operator",
+      {
+        "code": "A17",
+        "if_revision": 1,
+        "camera": "CAM-C"
+      },
+      {
+        "revision": 2
+      }
+    ],
+    [
+      "原包在剪辑台待复核",
+      "resolve-edit-bundle",
+      "viewer",
+      {
+        "code": "CUT-A17"
+      },
+      {
+        "status": "reopen_cut"
+      }
+    ]
+  ]
+}
